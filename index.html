@@ -17,7 +17,7 @@
   --arches:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40'%3E%3Cpath fill='%2371695d' d='M4 40L4 24C4 13 18 12 24 1C30 12 44 13 44 24L44 40z'/%3E%3Cpath fill='%23121516' d='M30 25L28.2 26.8L28.2 29.2L25.8 29.2L24 31L22.2 29.2L19.8 29.2L19.8 26.8L18 25L19.8 23.2L19.8 20.8L22.2 20.8L24 19L25.8 20.8L28.2 20.8L28.2 23.2z'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;background:var(--ground);color:var(--ink);overflow-x:clip;
   font:20px/1.75 Amiri,"Sakkal Majalla","Traditional Arabic","Geeza Pro","Noto Naskh Arabic",serif}
 h1,h2,h3,p,ul{margin:0;padding:0}
@@ -42,8 +42,9 @@ header{text-align:center;padding:64px 16px 112px;background:
   padding:32px clamp(28px,9vw,120px) 40px;border-radius:80px;box-shadow:0 0 28px 22px var(--deep)}
 .plate p{color:var(--sand)}
 nav{position:sticky;top:0;z-index:2;background:var(--deep);color:var(--ink)}
-nav ul{display:flex;justify-content:safe center;overflow-x:auto}
-nav a{display:block;padding:10px clamp(12px,2.4vw,26px);white-space:nowrap;text-decoration:none}
+nav ul{display:flex;justify-content:safe center;gap:14px;padding:14px 16px;overflow-x:auto}
+nav li{flex:none}
+nav a{display:block;padding:5px 18px;background:var(--chip);border:1px solid var(--tan);white-space:nowrap;text-decoration:none}
 nav a:hover{background:var(--tan);color:#fff}
 nav a:focus-visible{outline-color:var(--sand);outline-offset:-4px}
 button{font:inherit;cursor:pointer;min-height:44px}
