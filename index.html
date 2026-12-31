@@ -42,11 +42,19 @@ nav ul{display:flex;justify-content:safe center;overflow-x:auto}
 nav a{display:block;padding:10px clamp(12px,2.4vw,26px);white-space:nowrap;text-decoration:none}
 nav a:hover{background:var(--lilac);color:var(--ink)}
 nav a:focus-visible{outline-color:var(--lilac);outline-offset:-4px}
+button{font:inherit;cursor:pointer;min-height:44px}
 
 /* sections */
 section{padding-block:44px 8px}
-section>h2{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-section>h2::after{content:"";flex:1;border-top:4px double var(--ink)}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.head::after{content:"";flex:1;border-top:4px double var(--ink)}
+.all{order:1;flex:none;min-height:36px;padding:0 16px;border:0;background:var(--lilac);color:var(--ink);font-size:18px;line-height:36px;text-decoration:none}
+.all:hover{background:var(--ink);color:#fff}
+/* a closed section shows only its first items */
+#updates:has([aria-expanded=false]) li:nth-child(n+4),
+#articles:has([aria-expanded=false]) details:nth-child(n+5),
+#videos:has([aria-expanded=false]) li:nth-child(n+5),
+#books:has([aria-expanded=false]) li:nth-child(n+6){display:none}
 .sheet{background:var(--paper);border:1px solid var(--ink);outline:1px solid var(--line);outline-offset:-7px;padding:14px 26px}
 
 .updates li{display:grid;grid-template-columns:180px 1fr;gap:4px 24px;padding-block:16px}
@@ -78,7 +86,6 @@ details p{padding-bottom:20px;max-width:70ch}
 
 footer{margin-top:60px;background:var(--ink);color:#fff;border-top:6px double var(--lilac);padding-block:28px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px}
-button{font:inherit;cursor:pointer;min-height:44px}
 footer button,footer a{background:none;border:0;padding:6px 0;color:var(--lilac);text-decoration:underline;text-underline-offset:6px}
 footer :focus-visible{outline-color:var(--lilac)}
 
@@ -126,8 +133,11 @@ dialog h2{background:var(--ink);color:#fff;text-align:center;padding:10px 16px}
 <main class="wrap">
 
   <section id="updates">
-    <h2>المستجدات والبيانات</h2>
+    <div class="head"><h2 id="updates-title">المستجدات والبيانات</h2><button type="button" class="all" aria-expanded="false" aria-describedby="updates-title">عرض الكل</button></div>
     <ul class="sheet updates">
+      <li><time>التاريخ</time><div><h3>عنوان البيان</h3><p class="muted">نص البيان</p></div></li>
+      <li><time>التاريخ</time><div><h3>عنوان البيان</h3><p class="muted">نص البيان</p></div></li>
+      <li><time>التاريخ</time><div><h3>عنوان البيان</h3><p class="muted">نص البيان</p></div></li>
       <li><time>التاريخ</time><div><h3>عنوان البيان</h3><p class="muted">نص البيان</p></div></li>
       <li><time>التاريخ</time><div><h3>عنوان البيان</h3><p class="muted">نص البيان</p></div></li>
       <li><time>التاريخ</time><div><h3>عنوان البيان</h3><p class="muted">نص البيان</p></div></li>
@@ -136,7 +146,7 @@ dialog h2{background:var(--ink);color:#fff;text-align:center;padding:10px 16px}
 
   <!-- Each .frame is an empty slot: replace it with <video controls> or an embed. -->
   <section id="recent">
-    <h2>أحدث المرئيات</h2>
+    <div class="head"><h2 id="recent-title">أحدث المرئيات</h2><a class="all" id="recent-all" href="#videos" aria-describedby="recent-title">عرض الكل</a></div>
     <ul class="grid featured">
       <li><div class="frame"></div><h3>عنوان المرئي</h3><p class="muted">التاريخ</p></li>
       <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
@@ -146,8 +156,12 @@ dialog h2{background:var(--ink);color:#fff;text-align:center;padding:10px 16px}
 
   <!-- Articles open in place, so readers never leave the page. -->
   <section id="articles">
-    <h2>المقالات</h2>
+    <div class="head"><h2 id="articles-title">المقالات</h2><button type="button" class="all" aria-expanded="false" aria-describedby="articles-title">عرض الكل</button></div>
     <div class="sheet">
+      <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
+      <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
+      <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
+      <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
       <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
       <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
       <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
@@ -156,8 +170,12 @@ dialog h2{background:var(--ink);color:#fff;text-align:center;padding:10px 16px}
   </section>
 
   <section id="videos">
-    <h2>المرئيات</h2>
+    <div class="head"><h2 id="videos-title">المرئيات</h2><button type="button" class="all" aria-expanded="false" aria-describedby="videos-title">عرض الكل</button></div>
     <ul class="grid">
+      <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
+      <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
+      <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
+      <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
       <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
       <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
       <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
@@ -166,8 +184,13 @@ dialog h2{background:var(--ink);color:#fff;text-align:center;padding:10px 16px}
   </section>
 
   <section id="books">
-    <h2>الكتب</h2>
+    <div class="head"><h2 id="books-title">الكتب</h2><button type="button" class="all" aria-expanded="false" aria-describedby="books-title">عرض الكل</button></div>
     <ul class="grid books">
+      <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
+      <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
+      <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
+      <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
+      <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
       <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
       <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
       <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
@@ -177,7 +200,7 @@ dialog h2{background:var(--ink);color:#fff;text-align:center;padding:10px 16px}
   </section>
 
   <section id="about">
-    <h2>عن الموقع</h2>
+    <div class="head"><h2 id="about-title">عن الموقع</h2></div>
     <div class="sheet about"><p>نبذة عن الموقع</p></div>
   </section>
 
@@ -230,6 +253,15 @@ dialog h2{background:var(--ink);color:#fff;text-align:center;padding:10px 16px}
   // Browsers let a repeated Esc close a dialog, so reopen it until accepted.
   dialog.onclose = () => { if (!agreed) dialog.showModal(); };
   if (!agreed) dialog.showModal();
+
+  const setOpen = (button, open) => {
+    button.setAttribute('aria-expanded', open);
+    button.textContent = open ? 'عرض أقل' : 'عرض الكل';
+  };
+  for (const button of document.querySelectorAll('button.all'))
+    button.onclick = () => setOpen(button, button.getAttribute('aria-expanded') === 'false');
+  // The latest videos are part of the full list, so its button opens that list.
+  document.getElementById('recent-all').onclick = () => setOpen(document.querySelector('#videos .all'), true);
 }
 </script>
 </body>
