@@ -99,7 +99,9 @@ summary::after{content:"اقرأ";flex:none;background:var(--chip);padding-inlin
 details p{padding-bottom:20px;max-width:70ch}
 iframe{display:block;width:100%;height:80vh;border:1px solid var(--line);margin-bottom:20px}
 
-.books{grid-template-columns:repeat(5,minmax(0,1fr))}
+.books{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.cover h3{font-size:20px;line-height:1.35}
+.cover p{font-size:18px;line-height:1.5}
 .cover{aspect-ratio:3/4;display:grid;place-content:center;text-align:center;padding:18px;
   background:var(--chip);color:var(--ink);outline:1px solid currentColor;outline-offset:-10px}
 .books li:nth-child(even) .cover{background:var(--tan);color:#fff}
@@ -223,8 +225,8 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
   <section id="recent">
     <div class="head"><h2 id="recent-title">أحدث المرئيات</h2><a class="all" id="recent-all" href="#videos" aria-describedby="recent-title">عرض الكل</a></div>
     <ul class="grid featured">
-      <li><a class="video" href="https://youtu.be/1dKXSKhfByY" target="_blank" rel="noopener noreferrer"><div class="frame"><img src="https://i.ytimg.com/vi/1dKXSKhfByY/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><h3 lang="ar">أحمد بن حنبل كافر | الشيخ أبو العباس المغربي</h3></a><p class="muted"><time datetime="2026-12-07" data-hijri="1448-06-27">27 جمادى الآخرة 1448 هـ تقريبًا</time></p></li>
-      <li><a class="video" href="https://youtu.be/pON9CNcnngg" target="_blank" rel="noopener noreferrer"><div class="frame"><img src="https://i.ytimg.com/vi/pON9CNcnngg/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><h3 lang="ar">مجالس الكفر | الشيخ أبو العباس المغربي</h3></a><p class="muted"><time datetime="2026-12-01" data-hijri="1448-06-21">21 جمادى الآخرة 1448 هـ تقريبًا</time></p></li>
+      <li><a class="video" href="https://youtu.be/1dKXSKhfByY" target="_blank" rel="noopener noreferrer"><div class="frame"><img src="https://i.ytimg.com/vi/1dKXSKhfByY/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><h3>أحمد بن حنبل كافر | الشيخ أبو العباس المغربي</h3></a><p class="muted"><time datetime="2026-12-07" data-hijri="1448-06-27">27 جمادى الآخرة 1448 هـ تقريبًا</time></p></li>
+      <li><a class="video" href="https://youtu.be/pON9CNcnngg" target="_blank" rel="noopener noreferrer"><div class="frame"><img src="https://i.ytimg.com/vi/pON9CNcnngg/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><h3>مجالس الكفر | الشيخ أبو العباس المغربي</h3></a><p class="muted"><time datetime="2026-12-01" data-hijri="1448-06-21">21 جمادى الآخرة 1448 هـ تقريبًا</time></p></li>
       <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
     </ul>
   </section>
@@ -233,10 +235,10 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
   <section id="articles">
     <div class="head"><h2 id="articles-title">المقالات</h2><button type="button" class="all" aria-expanded="false" aria-describedby="articles-title">عرض الكل</button></div>
     <div class="sheet">
-      <details><summary><div lang="ar"><h3>رسالة عقيدة أهل الحق</h3><span class="muted">أبو العباس المغربي</span></div></summary>
+      <details><summary><div><h3>رسالة عقيدة أهل الحق</h3><span class="muted">أبو العباس المغربي</span></div></summary>
         <p><a href="files/aqidat-ahl-al-haqq.pdf" target="_blank" rel="noopener">افتح المقال في صفحة كاملة (PDF)</a></p>
         <iframe src="files/aqidat-ahl-al-haqq.pdf#navpanes=0&amp;view=FitH" title="رسالة عقيدة أهل الحق" loading="lazy"></iframe></details>
-      <details><summary><div lang="ar"><h3>صفة الصلاة عند أهل المدينة</h3><span class="muted">أبو العباس المغربي</span></div></summary>
+      <details><summary><div><h3>صفة الصلاة عند أهل المدينة</h3><span class="muted">أبو العباس المغربي</span></div></summary>
         <p><a href="files/sifat-al-salah.pdf" target="_blank" rel="noopener">افتح المقال في صفحة كاملة (PDF)</a></p>
         <iframe src="files/sifat-al-salah.pdf#navpanes=0&amp;view=FitH" title="صفة الصلاة عند أهل المدينة" loading="lazy"></iframe></details>
       <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
@@ -251,8 +253,8 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
   <section id="videos">
     <div class="head"><h2 id="videos-title">المرئيات</h2><button type="button" class="all" aria-expanded="false" aria-describedby="videos-title">عرض الكل</button></div>
     <ul class="grid">
-      <li><a class="video" href="https://youtu.be/1dKXSKhfByY" target="_blank" rel="noopener noreferrer"><div class="frame"><img src="https://i.ytimg.com/vi/1dKXSKhfByY/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><h3 lang="ar">أحمد بن حنبل كافر | الشيخ أبو العباس المغربي</h3></a><p class="muted"><time datetime="2026-12-07" data-hijri="1448-06-27">27 جمادى الآخرة 1448 هـ تقريبًا</time></p></li>
-      <li><a class="video" href="https://youtu.be/pON9CNcnngg" target="_blank" rel="noopener noreferrer"><div class="frame"><img src="https://i.ytimg.com/vi/pON9CNcnngg/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><h3 lang="ar">مجالس الكفر | الشيخ أبو العباس المغربي</h3></a><p class="muted"><time datetime="2026-12-01" data-hijri="1448-06-21">21 جمادى الآخرة 1448 هـ تقريبًا</time></p></li>
+      <li><a class="video" href="https://youtu.be/1dKXSKhfByY" target="_blank" rel="noopener noreferrer"><div class="frame"><img src="https://i.ytimg.com/vi/1dKXSKhfByY/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><h3>أحمد بن حنبل كافر | الشيخ أبو العباس المغربي</h3></a><p class="muted"><time datetime="2026-12-07" data-hijri="1448-06-27">27 جمادى الآخرة 1448 هـ تقريبًا</time></p></li>
+      <li><a class="video" href="https://youtu.be/pON9CNcnngg" target="_blank" rel="noopener noreferrer"><div class="frame"><img src="https://i.ytimg.com/vi/pON9CNcnngg/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></div><h3>مجالس الكفر | الشيخ أبو العباس المغربي</h3></a><p class="muted"><time datetime="2026-12-01" data-hijri="1448-06-21">21 جمادى الآخرة 1448 هـ تقريبًا</time></p></li>
       <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
       <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
       <li><div class="frame"></div><h3>عنوان المرئي</h3></li>
@@ -265,7 +267,7 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
   <section id="books">
     <div class="head"><h2 id="books-title">الكتب</h2><button type="button" class="all" aria-expanded="false" aria-describedby="books-title">عرض الكل</button></div>
     <ul class="grid books">
-      <li><a class="cover" lang="ar" href="files/sharh-maratib-al-qadar.pdf" target="_blank" rel="noopener"><h3>شرح مراتب القدر</h3><p>أبو العباس المغربي</p></a></li>
+      <li><a class="cover" href="files/sharh-maratib-al-qadar.pdf" target="_blank" rel="noopener"><h3>شرح مراتب القدر</h3><p>أبو العباس المغربي</p></a></li>
       <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
       <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
       <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
@@ -354,8 +356,20 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
   dialog.onclose = () => { if (!agreed) dialog.showModal(); };
   if (!agreed) dialog.showModal();
 
-  // Website text only. Anything not listed here (videos, articles, books) stays as written.
+  // Website text and content titles. Anything not listed here stays as written.
   const english = {
+    'أحمد بن حنبل كافر | الشيخ أبو العباس المغربي':
+      'Aḥmad ibn Ḥanbal is a disbeliever | Sh. Abū al-ʿAbbās al-Maghribī',
+    'مجالس الكفر | الشيخ أبو العباس المغربي':
+      'Majālis al-Kufr (Gatherings of Disbelief) | Sh. Abū al-ʿAbbās al-Maghribī',
+    'رسالة عقيدة أهل الحق':
+      'Treatise on the Creed of the People of Truth',
+    'صفة الصلاة عند أهل المدينة':
+      'The Description of the Prayer According to the People of Madīnah',
+    'شرح مراتب القدر':
+      'An Explanation of the Levels of Divine Decree',
+    'أبو العباس المغربي':
+      'Abū al-ʿAbbās al-Maghribī',
     'بيان من داي':
       'Statement from Dai',
     'مرحبًا بكم في الموقع. ما زلنا في مرحلة مبكرة جدًا من التطوير، فنرجو منكم الصبر، وتعالوا تحدثوا إلى المجموعة عبر الروابط الثلاثة التي شاركتها في أسفل الصفحة، إن شاء الله.':
@@ -490,6 +504,7 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
       if (next !== node.data && !node.parentElement.closest('[lang=ar]:not(html), script')) node.data = next;
     }
     for (const el of document.querySelectorAll('[aria-label]')) el.ariaLabel = swap(el.ariaLabel);
+    for (const el of document.querySelectorAll('iframe')) el.title = swap(el.title);
     for (const el of document.querySelectorAll('[data-hijri]')) {
       const [year, month, day] = el.dataset.hijri.split('-').map(Number);
       el.textContent = `${day} ${months[lang][month - 1]} ${year} ${lang === 'en' ? 'H approximately' : 'هـ تقريبًا'}`;
