@@ -98,8 +98,6 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"اقرأ";flex:none;background:var(--chip);padding-inline:16px;font-size:18px}
 [open]>summary::after{content:"إغلاق";background:var(--tan);color:#fff}
 details p{padding-bottom:20px;max-width:70ch}
-iframe{display:block;width:100%;height:80vh;border:1px solid var(--line);margin-bottom:20px}
-
 .books{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .cover h3{font-size:20px;line-height:1.35}
 .cover p{font-size:18px;line-height:1.5}
@@ -148,7 +146,6 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
   .grid:not(.featured){grid-template-columns:repeat(2,minmax(0,1fr))}
   .sheet{padding-inline:20px}
   nav ul{justify-content:start}
-  iframe{display:none}
   h2{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -244,12 +241,8 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
   <section id="articles">
     <div class="head"><h2 id="articles-title">المقالات</h2><button type="button" class="all" aria-expanded="false" aria-describedby="articles-title">عرض الكل</button></div>
     <div class="sheet">
-      <details><summary><div><h3>رسالة عقيدة أهل الحق</h3><span class="muted">أبو العباس المغربي</span></div></summary>
-        <p><a href="files/aqidat-ahl-al-haqq.pdf" target="_blank" rel="noopener">افتح المقال في صفحة كاملة (PDF)</a></p>
-        <iframe src="files/aqidat-ahl-al-haqq.pdf#navpanes=0&amp;view=FitH" title="رسالة عقيدة أهل الحق" loading="lazy"></iframe></details>
-      <details><summary><div><h3>صفة الصلاة عند أهل المدينة</h3><span class="muted">أبو العباس المغربي</span></div></summary>
-        <p><a href="files/sifat-al-salah.pdf" target="_blank" rel="noopener">افتح المقال في صفحة كاملة (PDF)</a></p>
-        <iframe src="files/sifat-al-salah.pdf#navpanes=0&amp;view=FitH" title="صفة الصلاة عند أهل المدينة" loading="lazy"></iframe></details>
+      <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
+      <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
       <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
       <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
       <details><summary><h3>عنوان المقال</h3></summary><p>نص المقال</p></details>
@@ -293,8 +286,8 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
   <section id="pdfs">
     <div class="head"><h2 id="pdfs-title">ملفات PDF</h2><button type="button" class="all" aria-expanded="false" aria-describedby="pdfs-title">عرض الكل</button></div>
     <ul class="sheet">
-      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
-      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><a class="file" href="files/aqidat-ahl-al-haqq.pdf" target="_blank" rel="noopener"><div><h3>رسالة عقيدة أهل الحق</h3><span class="muted">أبو العباس المغربي</span></div></a></li>
+      <li><a class="file" href="files/sifat-al-salah.pdf" target="_blank" rel="noopener"><div><h3>صفة الصلاة عند أهل المدينة</h3><span class="muted">أبو العباس المغربي</span></div></a></li>
       <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
       <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
       <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
@@ -454,8 +447,6 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
       'Book title',
     'المؤلف':
       'Author',
-    'افتح المقال في صفحة كاملة (PDF)':
-      'Open the article as a full page (PDF)',
     'خادم خاص':
       'Private server',
     'خادم المجموعة':
@@ -532,7 +523,6 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
       if (next !== node.data && !node.parentElement.closest('[lang=ar]:not(html), script')) node.data = next;
     }
     for (const el of document.querySelectorAll('[aria-label]')) el.ariaLabel = swap(el.ariaLabel);
-    for (const el of document.querySelectorAll('iframe')) el.title = swap(el.title);
     for (const el of document.querySelectorAll('[data-hijri]')) {
       const [year, month, day] = el.dataset.hijri.split('-').map(Number);
       el.textContent = `${day} ${months[lang][month - 1]} ${year} ${lang === 'en' ? 'H approximately' : 'هـ تقريبًا'}`;
