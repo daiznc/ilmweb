@@ -112,6 +112,10 @@ details p{padding-bottom:20px;max-width:70ch}
 .book:hover h3{color:var(--sand)}
 #pdfs li+li{border-top:1px solid var(--line)}
 .file{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;text-decoration:none}
+.file>div{flex:1}
+.file img,.no-cover{flex:none;width:96px;height:auto;aspect-ratio:600/849;border:1px solid var(--tan)}
+.no-cover{background:var(--chip)}
+.file:hover img{border-color:var(--sand)}
 .file::after{content:"PDF";flex:none;background:var(--chip);padding-inline:16px;font-size:18px}
 a.file:hover::after{background:var(--tan);color:#fff}
 
@@ -147,6 +151,7 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
   .sheet{padding-inline:20px}
   nav ul{justify-content:start}
   h2{font-size:28px}
+  .file::after{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -154,6 +159,7 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
 [data-look=flowers] body{background:linear-gradient(#2b2436ed 0 0),var(--ground) var(--pattern) top/var(--tile)}
 [data-look=flowers] .head::before{content:"";flex:none;width:37px;height:37px;background:var(--pattern) 3.5px 3.5px/60px}
 [data-look=flowers] :is(.sheet,.frame,.cover,.book img,dialog){border-radius:16px}
+[data-look=flowers] :is(.file img,.no-cover){border-radius:8px}
 [data-look=flowers] :is(nav a,.all,.tool,.links a,.accept button,.updates time){border-radius:22px}
 [data-look=flowers] summary::after,[data-look=flowers] .file::after{border-radius:22px}
 
@@ -282,18 +288,18 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
     </ul>
   </section>
 
-  <!-- For a real PDF, put it in files/ and use <a class="file" href="files/NAME.pdf" target="_blank" rel="noopener"> in place of <div class="file">. -->
+  <!-- For a real PDF, put NAME.pdf and a picture of its first page, NAME.jpg, in files/ and copy a row that has class="file" and an <img>. -->
   <section id="pdfs">
     <div class="head"><h2 id="pdfs-title">ملفات PDF</h2><button type="button" class="all" aria-expanded="false" aria-describedby="pdfs-title">عرض الكل</button></div>
     <ul class="sheet">
-      <li><a class="file" href="files/aqidat-ahl-al-haqq.pdf" target="_blank" rel="noopener"><div><h3>رسالة عقيدة أهل الحق</h3><span class="muted">أبو العباس المغربي</span></div></a></li>
-      <li><a class="file" href="files/sifat-al-salah.pdf" target="_blank" rel="noopener"><div><h3>صفة الصلاة عند أهل المدينة</h3><span class="muted">أبو العباس المغربي</span></div></a></li>
-      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
-      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
-      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
-      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
-      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
-      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><a class="file" href="files/aqidat-ahl-al-haqq.pdf" target="_blank" rel="noopener"><img src="files/aqidat-ahl-al-haqq.jpg" width="600" height="849" alt="" loading="lazy"><div><h3>رسالة عقيدة أهل الحق</h3><span class="muted">أبو العباس المغربي</span></div></a></li>
+      <li><a class="file" href="files/sifat-al-salah.pdf" target="_blank" rel="noopener"><img src="files/sifat-al-salah.jpg" width="600" height="849" alt="" loading="lazy"><div><h3>صفة الصلاة عند أهل المدينة</h3><span class="muted">أبو العباس المغربي</span></div></a></li>
+      <li><div class="file"><span class="no-cover"></span><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><span class="no-cover"></span><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><span class="no-cover"></span><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><span class="no-cover"></span><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><span class="no-cover"></span><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><span class="no-cover"></span><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
     </ul>
   </section>
 
