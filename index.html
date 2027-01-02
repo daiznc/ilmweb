@@ -72,6 +72,7 @@ section{padding-block:44px 8px}
 #updates:has([aria-expanded=false]) li:nth-child(n+4),
 #articles:has([aria-expanded=false]) details:nth-child(n+5),
 #videos:has([aria-expanded=false]) li:nth-child(n+5),
+#pdfs:has([aria-expanded=false]) li:nth-child(n+5),
 #books:has([aria-expanded=false]) li:nth-child(n+6){display:none}
 .sheet{background:var(--paper);border:1px solid var(--tan);outline:1px solid var(--line);outline-offset:-7px;padding:14px 26px}
 
@@ -111,6 +112,10 @@ iframe{display:block;width:100%;height:80vh;border:1px solid var(--line);margin-
 .book h3{font-size:20px;line-height:1.35;margin-top:10px}
 .book p{color:var(--muted);font-size:18px;line-height:1.5}
 .book:hover h3{color:var(--sand)}
+#pdfs li+li{border-top:1px solid var(--line)}
+.file{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;text-decoration:none}
+.file::after{content:"PDF";flex:none;background:var(--chip);padding-inline:16px;font-size:18px}
+a.file:hover::after{background:var(--tan);color:#fff}
 
 .about{padding-block:32px;text-align:center}
 .about p{max-width:60ch;margin-inline:auto}
@@ -153,7 +158,7 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
 [data-look=flowers] .head::before{content:"";flex:none;width:37px;height:37px;background:var(--pattern) 3.5px 3.5px/60px}
 [data-look=flowers] :is(.sheet,.frame,.cover,.book img,dialog){border-radius:16px}
 [data-look=flowers] :is(nav a,.all,.tool,.links a,.accept button,.updates time){border-radius:22px}
-[data-look=flowers] summary::after{border-radius:22px}
+[data-look=flowers] summary::after,[data-look=flowers] .file::after{border-radius:22px}
 
 /* quiet motion: short fades, and arches that rise once when the page is entered */
 @media(prefers-reduced-motion:no-preference){
@@ -205,6 +210,7 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
     <li><a href="#articles">المقالات</a></li>
     <li><a href="#videos">المرئيات</a></li>
     <li><a href="#books">الكتب</a></li>
+    <li><a href="#pdfs">ملفات PDF</a></li>
     <li><a href="#about">عن الموقع</a></li>
     <li><a href="#links">روابط أخرى</a></li>
   </ul>
@@ -280,6 +286,21 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
       <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
       <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
       <li><div class="cover"><h3>عنوان الكتاب</h3><p>المؤلف</p></div></li>
+    </ul>
+  </section>
+
+  <!-- For a real PDF, put it in files/ and use <a class="file" href="files/NAME.pdf" target="_blank" rel="noopener"> in place of <div class="file">. -->
+  <section id="pdfs">
+    <div class="head"><h2 id="pdfs-title">ملفات PDF</h2><button type="button" class="all" aria-expanded="false" aria-describedby="pdfs-title">عرض الكل</button></div>
+    <ul class="sheet">
+      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
+      <li><div class="file"><div><h3>عنوان الملف</h3><span class="muted">المؤلف</span></div></div></li>
     </ul>
   </section>
 
@@ -361,6 +382,10 @@ dialog::backdrop{background:linear-gradient(var(--veil,#0000) 0 0),var(--deep,#1
 
   // Website text and content titles. Anything not listed here stays as written.
   const english = {
+    'ملفات PDF':
+      'PDFs',
+    'عنوان الملف':
+      'PDF title',
     'أحمد بن حنبل كافر | الشيخ أبو العباس المغربي':
       'Aḥmad ibn Ḥanbal is a disbeliever | Sh. Abū al-ʿAbbās al-Maghribī',
     'مجالس الكفر | الشيخ أبو العباس المغربي':
